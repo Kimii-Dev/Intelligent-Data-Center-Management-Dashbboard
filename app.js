@@ -76,19 +76,22 @@ document.getElementById('btn-toggle').addEventListener('click', () => {
   const cid = "client_" + Math.random().toString(16).substr(2, 6);
   document.getElementById('feed-log').innerHTML = `<div class="text-amber-400 font-mono text-[10px] animate-pulse">> Initializing handshake with edge broker...</div>`;
   
-  mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8000, cid);
-  
+  mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, "/mqtt", cid);
+
   mqttClient.onConnectionLost = () => {
     updateStatusUI("OFFLINE", "text-rose-400");
     updateToggleButton(false);
     document.getElementById('feed-log').innerHTML = `<div class="text-rose-500 font-mono text-[10px]">> Link Disrupted or Closed. Core offline.</div>`;
   };
-  
+
   mqttClient.onMessageArrived = (msg) => {
     parseData(msg.payloadString);
   };
 
   mqttClient.connect({
+    useSSL: true,
+    keepAliveInterval: 30,
+    timeout: 10,
     onSuccess: () => {
         updateStatusUI("ONLINE", "text-emerald-400");
         updateToggleButton(true);
@@ -106,10 +109,10 @@ function updateToggleButton(isConnected) {
   const btn = document.getElementById('btn-toggle');
   if (isConnected) {
     btn.querySelector('span').textContent = "DISCONNECT MQTT LINK";
-    btn.className = "btn-cyber text-xs border border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 text-rose-400 py-2.5 rounded font-semibold tracking-wider transition-colors";
+    btn.className = "w-full btn-cyber text-xs border border-rose-500/20 bg-rose-500/5 hover:bg-rose-500/10 text-rose-400 py-2.5 rounded font-semibold tracking-wider transition-colors";
   } else {
     btn.querySelector('span').textContent = "ESTABLISH MQTT LINK";
-    btn.className = "btn-cyber text-xs border border-white/10 hover:bg-white/5 text-gray-300 py-2.5 rounded font-semibold tracking-wider transition-colors";
+    btn.className = "w-full btn-cyber text-xs border border-white/10 hover:bg-white/5 text-gray-300 py-2.5 rounded font-semibold tracking-wider transition-colors";
   }
 }
 
@@ -225,11 +228,11 @@ function updateActuatorElement(boxId, badgeId, isActive, activeBoxClass, activeB
   if (isActive) {
     badge.textContent = "ACTIVE RUN";
     badge.className = `actuator-badge text-[10px] px-3 py-1 font-semibold tracking-wide border ${activeBadgeClass}`;
-    box.className = `dashboard-card border px-6 rounded-lg flex-1 flex items-center justify-between ${activeBoxClass}`;
+    box.className = `dashboard-card border px-6 py-4 rounded-lg flex-1 flex items-center justify-between min-h-[68px] transition-all duration-300 ${activeBoxClass}`;
   } else {
     badge.textContent = "STANDBY";
     badge.className = "actuator-badge badge-off text-[10px] px-3 py-1 font-medium tracking-wide";
-    box.className = "dashboard-card border border-white/5 px-6 rounded-lg flex-1 flex items-center justify-between hover:bg-white/[0.01]";
+    box.className = "dashboard-card border border-white/5 px-6 py-4 rounded-lg flex-1 flex items-center justify-between min-h-[68px] hover:bg-white/[0.01] transition-all duration-300";
   }
 }
 
