@@ -76,7 +76,7 @@ document.getElementById('btn-toggle').addEventListener('click', () => {
   const cid = "client_" + Math.random().toString(16).substr(2, 6);
   document.getElementById('feed-log').innerHTML = `<div class="text-amber-400 font-mono text-[10px] animate-pulse">> Initializing handshake with edge broker...</div>`;
   
-  mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8000, cid);
+  mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, cid);
   
   mqttClient.onConnectionLost = () => {
     updateStatusUI("OFFLINE", "text-rose-400");
@@ -89,6 +89,7 @@ document.getElementById('btn-toggle').addEventListener('click', () => {
   };
 
   mqttClient.connect({
+    useSSL: true,
     onSuccess: () => {
         updateStatusUI("ONLINE", "text-emerald-400");
         updateToggleButton(true);
