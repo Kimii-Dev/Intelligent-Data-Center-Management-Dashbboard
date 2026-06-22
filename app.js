@@ -157,20 +157,20 @@ function parseData(str) {
     const tempBox = document.getElementById('card-temp-box');
     const tempMark = document.getElementById('mark-temp');
     if (tempVal > 30) {
-      tempBox.className = 'dashboard-card border border-rose-500/30 bg-rose-950/10 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden';
+      tempBox.className = 'dashboard-card border border-rose-500/30 bg-rose-950/10 p-4 md:p-6 rounded-lg flex-1 min-h-[100px] flex items-center justify-between relative overflow-hidden';
       tempMark.className = 'card-watermark watermark-alert-red';
     } else {
-      tempBox.className = 'dashboard-card border border-white/5 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden';
+      tempBox.className = 'dashboard-card border border-white/5 p-4 md:p-6 rounded-lg flex-1 min-h-[100px] flex items-center justify-between relative overflow-hidden';
       tempMark.className = 'card-watermark';
     }
-      
+
     const humBox = document.getElementById('card-hum-box');
     const humMark = document.getElementById('mark-hum');
     if (humVal < 42) {
-      humBox.className = 'dashboard-card border border-sky-500/30 bg-sky-950/10 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden';
+      humBox.className = 'dashboard-card border border-sky-500/30 bg-sky-950/10 p-4 md:p-6 rounded-lg flex-1 min-h-[100px] flex items-center justify-between relative overflow-hidden';
       humMark.className = 'card-watermark watermark-alert-blue';
     } else {
-      humBox.className = 'dashboard-card border border-white/5 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden';
+      humBox.className = 'dashboard-card border border-white/5 p-4 md:p-6 rounded-lg flex-1 min-h-[100px] flex items-center justify-between relative overflow-hidden';
       humMark.className = 'card-watermark';
     }
 
@@ -179,13 +179,13 @@ function parseData(str) {
     const smokeMark = document.getElementById('mark-smoke');
     if (smokeAlert === 1) {
       smokeText.textContent = "CRITICAL ALERT";
-      smokeText.className = "text-sm font-bold text-rose-400 tracking-wider z-10";
-      smokeBox.className = "dashboard-card border border-rose-500/40 bg-rose-950/20 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden";
+      smokeText.className = "text-base md:text-xl font-bold text-rose-400 tracking-wider z-10";
+      smokeBox.className = "dashboard-card border border-rose-500/40 bg-rose-950/20 p-4 md:p-6 rounded-lg flex-1 min-h-[80px] sm:min-h-[100px] flex items-center justify-between relative overflow-hidden";
       smokeMark.className = 'card-watermark watermark-alert-red';
     } else {
       smokeText.textContent = "SYSTEM SAFE";
-      smokeText.className = "text-sm font-bold text-emerald-400 tracking-wider z-10";
-      smokeBox.className = "dashboard-card border border-white/5 p-6 rounded-lg flex-1 flex items-center justify-between relative overflow-hidden";
+      smokeText.className = "text-base md:text-xl font-bold text-emerald-400 tracking-wider z-10";
+      smokeBox.className = "dashboard-card border border-white/5 p-4 md:p-6 rounded-lg flex-1 min-h-[80px] sm:min-h-[100px] flex items-center justify-between relative overflow-hidden";
       smokeMark.className = 'card-watermark watermark-safe-green';
     }
 
@@ -224,12 +224,12 @@ function updateActuatorElement(boxId, badgeId, isActive, activeBoxClass, activeB
   const badge = document.getElementById(badgeId);
   if (isActive) {
     badge.textContent = "ACTIVE RUN";
-    badge.className = `actuator-badge text-[10px] px-3 py-1 font-semibold tracking-wide border ${activeBadgeClass}`;
-    box.className = `dashboard-card border px-6 rounded-lg flex-1 flex items-center justify-between ${activeBoxClass}`;
+    badge.className = `actuator-badge text-[10px] px-3 md:px-4 py-1.5 font-semibold tracking-wide border ${activeBadgeClass}`;
+    box.className = `dashboard-card border px-4 md:px-6 py-3 md:py-0 rounded-lg flex-1 min-h-[70px] flex items-center justify-between transition-all duration-300 ${activeBoxClass}`;
   } else {
     badge.textContent = "STANDBY";
-    badge.className = "actuator-badge badge-off text-[10px] px-3 py-1 font-medium tracking-wide";
-    box.className = "dashboard-card border border-white/5 px-6 rounded-lg flex-1 flex items-center justify-between hover:bg-white/[0.01]";
+    badge.className = "actuator-badge badge-off text-[10px] px-3 md:px-4 py-1.5 font-medium tracking-wide";
+    box.className = "dashboard-card border border-white/5 px-4 md:px-6 py-3 md:py-0 rounded-lg flex-1 min-h-[70px] flex items-center justify-between transition-all duration-300 hover:bg-white/[0.01]";
   }
 }
 
